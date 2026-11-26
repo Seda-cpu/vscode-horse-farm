@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 24 24"
+     stroke="#C5C5C5"
+     stroke-width="1.5"
+     fill="none"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <path d="M14 9C11 6 7 9 5 14L2 22L10 19C15 17 18 13 14 9Z"/>
+    <path d="M15 9L15 3M16 8L21 3M17 10L23 9M7 12L10 15M5 17L7 19"/>
+
+</svg>

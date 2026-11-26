@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none';
+                   img-src {{cspSource}};
+                   style-src {{cspSource}};
+                   script-src 'nonce-{{nonce}}';">
+
+    <base href="{{baseUri}}/">
+
+    <title>Horse Farm</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="farm-container">
+
+        <canvas
+            id="farm"
+            width="600"
+            height="200">
+        </canvas>
+
+        
+
+    </div>
+
+    <script nonce="{{nonce}}" src="animations.js"></script>
+    <script nonce="{{nonce}}" src="Horse.js"></script>
+    <script nonce="{{nonce}}" src="main.js"></script>
+
+</body>
+
+</html>

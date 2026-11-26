@@ -1,0 +1,93 @@
+{
+  "name": "horse-farm",
+  "displayName": "Horse Farm",
+  "description": "A little horse farm inside your VS Code",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+        {
+            "command": "horseFarm.start",
+            "title": "Start",
+            "category": "Horse Farm"
+        },
+        {
+            "command": "horseFarm.addHorse",
+            "title": "Add Horse",
+            "category": "Horse Farm",
+            "icon": "$(add)"
+        },
+        {
+            "command": "horseFarm.removeHorse",
+            "title": "Remove Horse",
+            "category": "Horse Farm",
+            "icon": "$(remove)"
+        },
+        {
+            "command": "horseFarm.throwCarrot",
+            "title": "Throw Carrot",
+            "category": "Horse Farm",
+            "icon": "media/assets/carrot.svg"
+        }
+    ],
+    "views": {
+        "explorer": [
+            {
+                "type": "webview",
+                "id": "horseFarmView",
+                "name": "Horse Farm",
+                "icon": "$(heart)",
+                "visibility": "collapsed"
+            }
+        ]
+    },
+    "menus": {
+        "view/title": [
+            {
+                "command": "horseFarm.addHorse",
+                "when": "view == horseFarmView",
+                "group": "navigation@1"
+            },
+            {
+              "command": "horseFarm.removeHorse",
+              "when": "view == horseFarmView",
+              "group": "navigation@2"
+            },
+            {
+                "command": "horseFarm.throwCarrot",
+                "when": "view == horseFarmView",
+                "group": "navigation@3"
+            }
+        ]
+    }
+},
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
