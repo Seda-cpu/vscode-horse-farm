@@ -2,6 +2,7 @@
 import * as vscode from 'vscode';
 import { randomBytes } from 'crypto';
 import { HorseStore } from './HorseStore';
+import { ThemeStore, FarmTheme } from './ThemeStore';
 
 export class HorseFarmViewProvider
     implements vscode.WebviewViewProvider {
@@ -10,7 +11,8 @@ export class HorseFarmViewProvider
 
     constructor(
         private readonly extensionUri: vscode.Uri,
-        private readonly horseStore: HorseStore
+        private readonly horseStore: HorseStore,
+        private readonly themeStore: ThemeStore
     ) {}
 
     private view?: vscode.WebviewView;
@@ -41,10 +43,9 @@ export class HorseFarmViewProvider
         webviewView.webview.onDidReceiveMessage(async message => {
 
             if (message.command === 'ready') {
-
                 this.ready = true;
-
                 await this.syncHorses();
+                await this.syncTheme();
             }
         });
 
@@ -96,6 +97,58 @@ export class HorseFarmViewProvider
             command: 'throwCarrot'
         });
     }
+
+    public async changeTheme(
+            theme: FarmTheme
+        ): Promise<void> {
+
+            await this.themeStore.setTheme(theme);
+
+            await this.syncTheme();
+        }
+
+        public async syncTheme(): Promise<void> {
+
+        if (!this.view || !this.ready) {
+            return;
+        }
+
+        const theme = this.themeStore.getTheme();
+
+        let backgroundUri: string | null = null;
+
+        if (theme !== 'none') {
+
+            backgroundUri = this.view.webview.asWebviewUri(
+                vscode.Uri.joinPath(
+                    this.extensionUri,
+                    'media',
+                    'assets',
+                    'backgrounds',
+                    `${theme}.png`
+                )
+            ).toString();
+        }
+
+        await this.view.webview.postMessage({
+            command: 'changeTheme',
+            theme: theme,
+            backgroundUri: backgroundUri
+        });
+    }
+
+
+    public async toggleObstacle(): Promise<void> {
+
+        if (!this.view || !this.ready) {
+            return;
+        }
+
+        await this.view.webview.postMessage({
+            command: 'toggleObstacle'
+        });
+    }
+
 
 
 

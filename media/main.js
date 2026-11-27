@@ -8,6 +8,11 @@ let mouseX = -1;
 let mouseY = -1;
 let carrot = null;
 
+let currentTheme = "none";
+let backgroundImage = null;
+let backgroundRequestId = 0;
+
+let obstacle = null;
 
 ctx.imageSmoothingEnabled = false;
 
@@ -24,6 +29,18 @@ const horseTypes = {
 };
 
 const horseImages = {};
+
+const horseJumpTypes = {
+    black: "assets/jumps/Horse_fullcolor_black_jump.png",
+    brown: "assets/jumps/Horse_fullcolor_brown_jump.png",
+    white: "assets/jumps/Horse_fullcolor_white_jump.png",
+    beigePaint: "assets/jumps/Horse_paint_beige_jump.png",
+    blackPaint: "assets/jumps/Horse_paint_black_jump.png",
+    beigeSocks: "assets/jumps/Horse_socks_beige_jump.png",
+    brownSocks: "assets/jumps/Horse_socks_brown_jump.png"
+};
+
+const horseJumpImages = {};
 
 let lastTime = null;
 
@@ -66,7 +83,8 @@ function addHorse(id, name, type) {
         type,
         image,
         x,
-        y
+        y,
+        horseJumpImages[type]
     );
 
     horses.push(horse);
@@ -145,6 +163,195 @@ function drawCarrot() {
     ctx.restore();
 }
 
+function drawObstacle() {
+
+    if (!obstacle) {
+        return;
+    }
+
+    const x = Math.round(
+        obstacle.x - obstacle.width / 2
+    );
+
+    const y = canvas.height - obstacle.height;
+
+    ctx.save();
+
+    // Ahşap dikmeler
+    ctx.fillStyle = "#8b6747";
+
+    ctx.fillRect(x, y, 3, obstacle.height);
+
+    ctx.fillRect(
+        x + obstacle.width - 3,
+        y,
+        3,
+        obstacle.height
+    );
+
+    // Dikmelerin açık renkli kenarları
+    ctx.fillStyle = "#c6a57c";
+
+    ctx.fillRect(x, y, 1, obstacle.height);
+
+    ctx.fillRect(
+        x + obstacle.width - 3,
+        y,
+        1,
+        obstacle.height
+    );
+
+    // Kırmızı-beyaz engel sırıkları
+    const polePositions = [4, 12];
+
+    for (const poleY of polePositions) {
+
+        for (let i = 0; i < 6; i++) {
+
+            ctx.fillStyle = i % 2 === 0
+                ? "#b94848"
+                : "#f5eee2";
+
+            ctx.fillRect(
+                x + 3 + i * 4,
+                y + poleY,
+                4,
+                4
+            );
+
+            // Sırık gölgesi
+            ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+
+            ctx.fillRect(
+                x + 3 + i * 4,
+                y + poleY + 3,
+                4,
+                1
+            );
+        }
+    }
+
+    // Engel ayakları
+    ctx.fillStyle = "#705239";
+
+    ctx.fillRect(
+        x - 1,
+        y + obstacle.height - 2,
+        5,
+        2
+    );
+
+    ctx.fillRect(
+        x + obstacle.width - 4,
+        y + obstacle.height - 2,
+        5,
+        2
+    );
+
+    ctx.restore();
+}
+
+
+
+
+function changeTheme(theme, backgroundUri) {
+
+    const requestId = ++backgroundRequestId;
+
+    if (theme === "none" || !backgroundUri) {
+
+        currentTheme = "none";
+        backgroundImage = null;
+
+        return;
+    }
+
+    const image = new Image();
+
+    image.onload = () => {
+
+        if (requestId !== backgroundRequestId) {
+            return;
+        }
+
+        backgroundImage = image;
+        currentTheme = theme;
+    };
+
+    image.onerror = () => {
+
+        console.error(
+            "Background could not be loaded:",
+            backgroundUri
+        );
+    };
+
+    image.src = backgroundUri;
+}
+
+function drawBackground() {
+
+    if (!backgroundImage) {
+
+        ctx.fillStyle = "#ffffff";
+
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        return;
+    }
+
+    const scale = Math.max(
+        canvas.width / backgroundImage.width,
+        canvas.height / backgroundImage.height
+    );
+
+    const width = backgroundImage.width * scale;
+    const height = backgroundImage.height * scale;
+
+    const x = (canvas.width - width) / 2;
+    const y = canvas.height - height;
+
+    ctx.save();
+
+    ctx.imageSmoothingEnabled = false;
+
+    ctx.drawImage(
+        backgroundImage,
+        x,
+        y,
+        width,
+        height
+    );
+
+    ctx.restore();
+}
+
+
+function toggleObstacle() {
+
+    if (obstacle) {
+
+        obstacle = null;
+        return;
+    }
+
+    if (canvas.width < 240) {
+        return;
+    }
+
+    obstacle = {
+        x: Math.round(canvas.width / 2),
+        width: 30,
+        height: 20
+    };
+}
+
+
 
 function animate(timestamp) {
 
@@ -163,13 +370,18 @@ function animate(timestamp) {
         0, 0, canvas.width, canvas.height
     );
 
+    drawBackground();
+
+    drawObstacle();
+
     // Atların davranışlarını güncelle
     for (const horse of horses) {
 
         const reachedCarrot = horse.update(
             deltaTime,
             canvas.width,
-            carrot
+            carrot,
+            obstacle
         );
 
         if (carrot && reachedCarrot) {
@@ -243,6 +455,14 @@ window.addEventListener("message", event => {
             throwCarrot();
             break;
 
+        case "changeTheme":
+            changeTheme(message.theme, message.backgroundUri);
+            break;
+
+        case "toggleObstacle":
+            toggleObstacle();
+            break;
+
     }
 });
 
@@ -282,6 +502,23 @@ async function init() {
 
         } catch (error) {
             console.error("Failed:", type, path);
+        }
+    }
+
+    for (const [type, path] of Object.entries(horseJumpTypes)) {
+
+        try {
+            horseJumpImages[type] = await loadImage(path);
+
+            console.log(
+                "Jump loaded:",
+                type,
+                horseJumpImages[type].naturalWidth,
+                horseJumpImages[type].naturalHeight
+            );
+
+        } catch (error) {
+            console.error("Jump failed:", type, path);
         }
     }
 
@@ -335,6 +572,16 @@ function resizeCanvas() {
         );
 
         carrot.y = canvas.height - 10;
+    }
+
+    if (obstacle) {
+        if (canvas.width < 240) {
+            obstacle = null;
+        } else {
+            obstacle.x = Math.round(
+                canvas.width / 2
+            );
+        }
     }
 }
 

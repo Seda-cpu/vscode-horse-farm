@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { HorseStore } from './HorseStore';
+import { ThemeStore, FarmTheme } from './ThemeStore';
 
 import { HorseFarmViewProvider }
     from './HorseFarmViewProvider';
@@ -11,12 +12,13 @@ export function activate(
     console.log('Horse Farm is activated!');
 
     const horseStore = new HorseStore(context);
+	const themeStore = new ThemeStore(context);
 
 	const provider = new HorseFarmViewProvider(
 		context.extensionUri,
-		horseStore
+		horseStore,
+		themeStore
 	);
-
     // Webview kaydı
     context.subscriptions.push(
 		vscode.window.registerWebviewViewProvider(
@@ -166,6 +168,78 @@ export function activate(
 			'horseFarm.throwCarrot',
 			async () => {
 				await provider.throwCarrot();
+			}
+		)
+	);
+
+	context.subscriptions.push(
+
+		vscode.commands.registerCommand(
+			'horseFarm.changeTheme',
+			async () => {
+
+				const themes: (
+					vscode.QuickPickItem & { value: FarmTheme }
+				)[] = [
+					{
+						label: 'None',
+						value: 'none'
+					},
+					{
+						label: 'Green Pasture',
+						value: 'green_pasture'
+					},
+					{
+						label: 'Riding Arena',
+						value: 'riding_arena'
+					},
+					{
+						label: 'Forest Trail',
+						value: 'forest_trail'
+					},
+					{
+						label: 'Stable',
+						value: 'stable'
+					}
+				];
+
+				const currentTheme = themeStore.getTheme();
+
+				const selectedTheme =
+					await vscode.window.showQuickPick(
+
+						themes.map(theme => ({
+							...theme,
+							description:
+								theme.value === currentTheme
+									? 'Current theme'
+									: ''
+						})),
+
+						{
+							title: 'Change Farm Theme',
+							placeHolder: 'Select a theme'
+						}
+					);
+
+				if (!selectedTheme) {
+					return;
+				}
+
+				await provider.changeTheme(
+					selectedTheme.value
+				);
+			}
+		)
+	);
+
+
+
+	context.subscriptions.push(
+		vscode.commands.registerCommand(
+			'horseFarm.toggleObstacle',
+			async () => {
+				await provider.toggleObstacle();
 			}
 		)
 	);

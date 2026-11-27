@@ -22,6 +22,16 @@ const animations = {
         frameCount: 6,
         frameInterval: 80,
         speed: 130
+    },
+    jump: {
+        row: 0,
+        leftRow: 1,
+        frameCount: 16,
+        frameInterval: 65,
+        frameWidth: 80,
+        frameHeight: 82,
+        speed: 130,
+        loop: false
     }
 };
 

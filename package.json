@@ -35,6 +35,18 @@
             "title": "Throw Carrot",
             "category": "Horse Farm",
             "icon": "media/assets/carrot.svg"
+        },
+        {
+            "command": "horseFarm.changeTheme",
+            "title": "Change Theme",
+            "category": "Horse Farm",
+            "icon": "$(symbol-color)"
+        },
+        {
+            "command": "horseFarm.toggleObstacle",
+            "title": "Toggle Obstacle",
+            "category": "Horse Farm",
+            "icon": "media/assets/obstacle.svg"
         }
     ],
     "views": {
@@ -64,6 +76,16 @@
                 "command": "horseFarm.throwCarrot",
                 "when": "view == horseFarmView",
                 "group": "navigation@3"
+            },
+            {
+                "command": "horseFarm.changeTheme",
+                "when": "view == horseFarmView",
+                "group": "navigation@4"
+            },
+            {
+                "command": "horseFarm.toggleObstacle",
+                "when": "view == horseFarmView",
+                "group": "navigation@5"
             }
         ]
     }
