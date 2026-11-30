@@ -1,14 +1,30 @@
 {
   "name": "horse-farm",
   "displayName": "Horse Farm",
-  "description": "A little horse farm inside your VS Code",
-  "version": "0.0.1",
+  "description": "Bring a little horse farm into your VS Code! Adopt horses, feed them carrots, watch them jump obstacles, and customize their environment.",
+  "version": "0.1.0",
+  "publisher": "PUBLISHER_ID",
+  "icon": "media/assets/icon.png",
   "engines": {
     "vscode": "^1.146.0"
   },
   "categories": [
     "Other"
   ],
+  "keywords": [
+    "horse",
+    "horses",
+    "farm",
+    "pets",
+    "pixel art",
+    "animals",
+    "relaxing",
+    "equestrian"
+  ],
+  "galleryBanner": {
+    "color": "#E5EAD7",
+    "theme": "light"
+  },
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {
