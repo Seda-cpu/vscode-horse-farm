@@ -25,6 +25,15 @@
     "color": "#E5EAD7",
     "theme": "light"
   },
+  "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/Seda-cpu/vscode-horse-farm.git"
+    },
+    "bugs": {
+        "url": "https://github.com/Seda-cpu/vscode-horse-farm/issues"
+    },
+  "homepage": "https://github.com/Seda-cpu/vscode-horse-farm#readme",
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {

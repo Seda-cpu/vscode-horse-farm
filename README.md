@@ -1,71 +1,118 @@
-# horse-farm README
+# 🐴 Horse Farm
 
-This is the README for your extension "horse-farm". After writing up a brief description, we recommend including the following sections.
+**A little horse farm inside your Visual Studio Code.**
 
-## Features
+Bring a touch of countryside charm to your coding environment. Adopt adorable pixel art horses, feed them carrots, watch them jump obstacles, and create your own little horse farm without leaving VS Code.
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+![Horse Farm Preview](media/screenshots/horse-farm-with-jump.gif)
 
-For example if there is an image subfolder under your extension project workspace:
+## ✨ Features
 
-\!\[feature X\]\(images/feature-x.png\)
+- **Adopt horses:** Choose from seven different horse appearances and give each horse a unique name.
+- **Watch them come to life:** Horses independently idle, walk, trot, and gallop around your farm.
+- **Feed your horses:** Throw a carrot and watch your horses race toward it.
+- **Jump obstacles:** Add an obstacle and watch your horses jump over it automatically.
+- **Customize your environment:** Choose from different farm themes to create your favorite atmosphere.
+- **Persistent farm:** Your horses and selected theme are saved automatically between VS Code sessions.
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+## 🐎 Meet Your Horses
 
-## Requirements
+Choose from seven different horse appearances:
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- Black
+- Brown
+- White
+- Beige Paint
+- Black Paint
+- Beige Socks
+- Brown Socks
 
-## Extension Settings
+Give each horse a name and build your own little herd.
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+## 🌳 Themes
 
-For example:
+Customize your farm with different environments:
 
-This extension contributes the following settings:
+| Theme | Description |
+|---|---|
+| Default | A simple, clean environment |
+| Green Pasture | A peaceful green meadow |
+| Riding Arena | A dedicated space for equestrian adventures |
+| Forest Trail | A scenic woodland environment |
+| Stable | A warm and cozy horse stable |
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+## 🚀 Getting Started
 
-## Known Issues
+1. Install **Horse Farm** from the Visual Studio Marketplace.
+2. Open the Explorer sidebar in VS Code.
+3. Expand the **Horse Farm** panel.
+4. Add your first horse using the **+** button.
+5. Give your horse a name and enjoy your little farm!
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+You can also open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P` on macOS) and search for `Horse Farm`.
 
-## Release Notes
+## 🎮 Controls
 
-Users appreciate release notes as you update your extension.
+| Action | Description |
+|---|---|
+| Add Horse | Adopt a new horse |
+| Remove Horse | Remove a horse from your farm |
+| Throw Carrot | Give your horses a tasty treat |
+| Change Theme | Customize your farm environment |
+| Toggle Obstacle | Enable or disable automatic obstacle jumping |
 
-### 1.0.0
+Hover over a horse to see its name.
 
-Initial release of ...
+## 🛠️ Built With
 
-### 1.0.1
+- TypeScript
+- JavaScript
+- HTML5 Canvas
+- CSS
+- Visual Studio Code Extension API
 
-Fixed issue #.
+## 💻 Local Development
 
-### 1.1.0
+Clone the repository:
 
-Added features X, Y, and Z.
+```bash
+git clone https://github.com/Seda-cpu/vscode-horse-farm.git
+cd vscode-horse-farm
+npm install
+```
+
+Compile the extension:
+
+```bash
+npm run compile
+```
+
+Open the project in VS Code and press `F5` to launch the Extension Development Host.
+
+## 🤝 Contributing
+
+Horse Farm is an open-source project.
+
+Bug reports, feature suggestions, and contributions are welcome!
+
+Feel free to open an issue or submit a pull request on GitHub.
+
+## 🎨 Credits
+
+Horse sprites and animations by **Onfe**, used with permission.
+
+Visit the artist's page: [Onfe on itch.io](https://onfe.itch.io/)
+
+Special thanks to Onfe for creating the lovely pixel art horses that bring this little farm to life.
+
+## 📄 License
+
+The Horse Farm source code is licensed under the MIT License.
+
+Third-party artwork is subject to separate licensing terms and is not covered by the project's MIT License.
+
+See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
 
 ---
 
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+Made with love for horses and coding. 🐴💚
