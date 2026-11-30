@@ -1,7 +1,14 @@
 .vscode/**
 .vscode-test/**
+.vscode-test-web/**
+.git/**
+.github/**
 src/**
+test/**
+out/test/**
+node_modules/**
 .gitignore
+.gitattributes
 .yarnrc
 vsc-extension-quickstart.md
 **/tsconfig.json
@@ -9,3 +16,7 @@ vsc-extension-quickstart.md
 **/*.map
 **/*.ts
 **/.vscode-test.*
+**/*.vsix
+**/*.log
+**/.DS_Store
+**/Thumbs.db
