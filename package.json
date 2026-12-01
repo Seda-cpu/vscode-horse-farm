@@ -2,7 +2,7 @@
   "name": "horse-farm",
   "displayName": "Horse Farm",
   "description": "Bring a little horse farm into your VS Code! Adopt horses, feed them carrots, watch them jump obstacles, and customize their environment.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "KrcRobotics",
   "icon": "media/assets/icon.png",
   "engines": {

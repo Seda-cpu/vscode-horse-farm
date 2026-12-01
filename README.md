@@ -51,6 +51,20 @@ Your horses and selected theme are saved automatically between VS Code sessions.
 
 Close VS Code, come back later, and your little farm will be waiting for you.
 
+## 🎨 Credits
+Horse sprites and animations by Onfe, used with permission.
+
+Visit the artist's page: [Onfe on itch.io](https://onfe.itch.io/horse-sprite-with-rider-asset-pack)
+
+Special thanks to Onfe for creating the lovely pixel art horses that bring this little farm to life.
+
+## 📄 License
+The Horse Farm source code is licensed under the MIT License.
+
+Third-party artwork is subject to separate licensing terms and is not covered by the project's MIT License.
+
+See LICENSE and THIRD_PARTY_NOTICES.md for details.
+
 ---
 
 Take a deep breath, feed a horse, and enjoy a little countryside moment in the middle of your coding day. 🐴
