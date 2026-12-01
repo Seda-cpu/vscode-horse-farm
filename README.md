@@ -1,118 +1,56 @@
 # 🐴 Horse Farm
 
-**A little horse farm inside your Visual Studio Code.**
+### A little horse farm inside your Visual Studio Code.
 
-Bring a touch of countryside charm to your coding environment. Adopt adorable pixel art horses, feed them carrots, watch them jump obstacles, and create your own little horse farm without leaving VS Code.
+Bring a touch of countryside charm to your coding environment! Adopt adorable pixel-art horses, feed them carrots, watch them jump obstacles, and create your own cozy little farm without leaving VS Code.
 
-![Horse Farm Preview](media/screenshots/horse-farm-with-jump.gif)
+Take a break from coding and spend a little time with your horses. 🌿
 
-## ✨ Features
-
-- **Adopt horses:** Choose from seven different horse appearances and give each horse a unique name.
-- **Watch them come to life:** Horses independently idle, walk, trot, and gallop around your farm.
-- **Feed your horses:** Throw a carrot and watch your horses race toward it.
-- **Jump obstacles:** Add an obstacle and watch your horses jump over it automatically.
-- **Customize your environment:** Choose from different farm themes to create your favorite atmosphere.
-- **Persistent farm:** Your horses and selected theme are saved automatically between VS Code sessions.
-
-## 🐎 Meet Your Horses
-
-Choose from seven different horse appearances:
-
-- Black
-- Brown
-- White
-- Beige Paint
-- Black Paint
-- Beige Socks
-- Brown Socks
-
-Give each horse a name and build your own little herd.
-
-## 🌳 Themes
-
-Customize your farm with different environments:
-
-| Theme | Description |
-|---|---|
-| Default | A simple, clean environment |
-| Green Pasture | A peaceful green meadow |
-| Riding Arena | A dedicated space for equestrian adventures |
-| Forest Trail | A scenic woodland environment |
-| Stable | A warm and cozy horse stable |
+![horses](/media/assets/horses.png) 
 
 ## 🚀 Getting Started
 
-1. Install **Horse Farm** from the Visual Studio Marketplace.
-2. Open the Explorer sidebar in VS Code.
-3. Expand the **Horse Farm** panel.
-4. Add your first horse using the **+** button.
-5. Give your horse a name and enjoy your little farm!
+1. Install **Horse Farm** from the Visual Studio Code Marketplace.
+2. Open the Command Palette by pressing `Ctrl + Shift + P` (or `Cmd + Shift + P` on macOS).
+3. Type `Horse Farm: Start` and select the command to open your farm.
+4. Your little farm is ready!
 
-You can also open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P` on macOS) and search for `Horse Farm`.
+No additional setup required. Just open your farm and enjoy!
 
-## 🎮 Controls
+## 🐎 Meet Your Horses
 
-| Action | Description |
-|---|---|
-| Add Horse | Adopt a new horse |
-| Remove Horse | Remove a horse from your farm |
-| Throw Carrot | Give your horses a tasty treat |
-| Change Theme | Customize your farm environment |
-| Toggle Obstacle | Enable or disable automatic obstacle jumping |
+Choose from seven different horse appearances and give each horse a unique name.
 
-Hover over a horse to see its name.
+Your horses have their own little personalities and movements. Watch them idle, walk, trot, and gallop around your farm.
 
-## 🛠️ Built With
+## 🥕 Feed Your Horses
 
-- TypeScript
-- JavaScript
-- HTML5 Canvas
-- CSS
-- Visual Studio Code Extension API
+Feeling generous?
 
-## 💻 Local Development
+Throw a carrot into the farm and watch your horses race toward their tasty treat!
 
-Clone the repository:
+## 🌻 Make It Your Own
 
-```bash
-git clone https://github.com/Seda-cpu/vscode-horse-farm.git
-cd vscode-horse-farm
-npm install
-```
+Create a farm that feels like yours:
 
-Compile the extension:
+- **Choose your horses:** Adopt different horse appearances.
+- **Name your horses:** Give every horse a unique name.
+- **Change the scenery:** Pick your favorite farm theme.
+- **Add obstacles:** Place obstacles and watch your horses jump over them.
+- **Enjoy your own little farm:** Your horses and selected theme are saved automatically.
 
-```bash
-npm run compile
-```
+## 🌳 Farm Themes
 
-Open the project in VS Code and press `F5` to launch the Extension Development Host.
+Explore different environments and find your favorite atmosphere.
 
-## 🤝 Contributing
+Whether you prefer a peaceful green pasture, a riding arena, a forest trail, or a cozy stable, there's a little place for your horses to call home.
 
-Horse Farm is an open-source project.
+## 💾 Your Farm Stays With You
 
-Bug reports, feature suggestions, and contributions are welcome!
+Your horses and selected theme are saved automatically between VS Code sessions.
 
-Feel free to open an issue or submit a pull request on GitHub.
-
-## 🎨 Credits
-
-Horse sprites and animations by **Onfe**, used with permission.
-
-Visit the artist's page: [Onfe on itch.io](https://onfe.itch.io/)
-
-Special thanks to Onfe for creating the lovely pixel art horses that bring this little farm to life.
-
-## 📄 License
-
-The Horse Farm source code is licensed under the MIT License.
-
-Third-party artwork is subject to separate licensing terms and is not covered by the project's MIT License.
-
-See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
+Close VS Code, come back later, and your little farm will be waiting for you.
 
 ---
 
-Made with love for horses and coding. 🐴💚
+Take a deep breath, feed a horse, and enjoy a little countryside moment in the middle of your coding day. 🐴
